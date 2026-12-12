@@ -1,0 +1,20 @@
+@startuml 1
+skinparam rectangle {
+    BackgroundColor White
+    BorderColor Black
+    RoundCorner 5
+}
+
+rectangle "Ansible Controller\n192.168.1.10\n(Астра Линукс)" as controller
+rectangle "Web Server\n192.168.1.20\n(Альт Линукс)" as web
+rectangle "DB Server\n192.168.1.30\n(Астра Линукс)" as db
+
+controller --> web : SSH (порт 2332)\nУправление конфигурацией
+controller --> db : SSH (порт 22)\nУправление конфигурацией
+web --> db : Порт 5432\n(PostgreSQL)
+
+note right of controller
+  Здесь будут запускаться
+  плейбуки Ansible
+end note
+@enduml

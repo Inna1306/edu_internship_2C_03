@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description"
+    content="Учебная практика: Проект «КИИ» — Корпоративная ИТ-инфраструктура: импортозамещение и DevOps. 12 дней, 72 часа, от идеи до автоматизации.">
+  <meta name="theme-color" content="#0d1117">
+  <title>Учебная практика: Проект «КИИ» — Импортозамещение и DevOps</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d1117'/%3E%3Ctext x='5' y='22' font-family='monospace' font-size='16' fill='%233fb950'%3E%26gt;_%3C/text%3E%3C/svg%3E">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#overview">Перейти к содержимому</a>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#overview" aria-label="КИИ — на главную">
+        <span class="brand__mark" aria-hidden="true">&gt;_</span>
+        <span class="brand__text">КИИ<span class="brand__dim">//PRACTICE</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__links" id="nav-links">
+          <li><a class="nav__link" href="#overview">Обзор</a></li>
+          <li><a class="nav__link" href="#roles">Роли</a></li>
+          <li><a class="nav__link" href="#roadmap">Дорожная карта</a></li>
+          <li><a class="nav__link" href="#arsenal">Арсенал</a></li>
+          <li><a class="nav__link" href="#portfolio">Портфолио</a></li>
+          <li><a class="nav__link" href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__right">
+        <div class="status-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span>SYSTEM ONLINE · <span data-clock>--:-- UTC</span></span>
+        </div>
+        <a class="btn btn--primary btn--sm nav__cta" href="#contacts">В команду →</a>
+        <button class="nav__toggle" id="nav-toggle" aria-label="Открыть меню" aria-expanded="false"
+          aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================ HERO ============================ -->
+    <section class="hero section" id="overview">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <p class="eyebrow">// 00 · BRIEFING · УП 03.01</p>
+          <h1 class="hero__title">Учебная практика:<br><span class="grad">Проект «КИИ»</span></h1>
+          <p class="hero__subtitle">Корпоративная ИТ-инфраструктура: импортозамещение и DevOps</p>
+          <p class="hero__lead">
+            Забудьте про скучные лабораторные по шаблону. На ближайшие две недели вы —
+            элитный IT-департамент крупного предприятия. Ваша миссия: спроектировать,
+            развернуть и автоматизировать отказоустойчивую инфраструктуру на базе
+            отечественных ОС, заменив ушедшие зарубежные решения.
+          </p>
+
+          <dl class="hero__stats">
+            <div class="stat">
+              <dt class="stat__num">12</dt>
+              <dd class="stat__label">дней</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__num">72</dt>
+              <dd class="stat__label">часа</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__num">4</dt>
+              <dd class="stat__label">роли в команде</dd>
+            </div>
+            <div class="stat">
+              <dt class="stat__num">12</dt>
+              <dd class="stat__label">спринтов</dd>
+            </div>
+          </dl>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#roadmap">Дорожная карта →</a>
+            <a class="btn btn--ghost" href="#roles">Выбрать роль</a>
+          </div>
+        </div>
+
+        <!-- Терминал -->
+        <div class="terminal reveal" role="img" aria-label="Терминал: инициализация окружения практики">
+          <div class="term-bar">
+            <span class="term-dot red"></span>
+            <span class="term-dot yellow"></span>
+            <span class="term-dot green"></span>
+            <span class="term-title">bash — kii@astra-node: ~</span>
+          </div>
+          <div class="term-body">
+            <div class="term-line"><span class="prompt">$</span> ./start_practice.sh</div>
+            <div class="term-line">Initializing DevOps environment...</div>
+            <div class="term-line">Connecting to Astra Linux node...</div>
+            <div class="term-line">Executing Ansible playbook...</div>
+            <div class="term-line"><span class="ok">[OK]</span> SSH keys verified</div>
+            <div class="term-line"><span class="ok">[OK]</span> Services (chrony, nfs) started</div>
+            <div class="term-line"><span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ DASHBOARD ============================ -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 01 · LIVE STATUS</p>
+          <h2 class="section__title">Оперативный дашборд</h2>
+          <p class="section__lead">Текущее состояние практики: прогресс, стек технологий и задачи активного дня.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Прогресс -->
+          <article class="card card--span2 reveal">
+            <h3 class="card__title">Прогресс практики</h3>
+            <div class="progress">
+              <div class="progress__top">
+                <span class="progress__days"><strong>12</strong> <span>дней</span></span>
+                <span class="progress__badge" id="progress-badge">День 1 из 12</span>
+              </div>
+              <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0"
+                aria-valuemax="100" aria-label="Прогресс практики">
+                <div class="progress-fill" id="progress-fill" style="--progress: 0%"></div>
+                <span class="progress-bar__value" id="progress-value">0%</span>
+              </div>
+              <p class="progress__hint" id="progress-hint">Пройдено 0 из 12 · отметьте пройденные дни в дорожной карте
+              </p>
+            </div>
+          </article>
+
+          <!-- Стек -->
+          <article class="card reveal">
+            <h3 class="card__title">Стек технологий</h3>
+            <ul class="stack">
+              <li class="tech-item">
+                <div><span class="tech-name">DevOps</span><span class="tech-desc">CI/CD Pipelines</span></div>
+                <span class="badge-active">[ACTIVE]</span>
+              </li>
+              <li class="tech-item">
+                <div><span class="tech-name">Ansible</span><span class="tech-desc">Config Management</span></div>
+                <span class="badge-active">[ACTIVE]</span>
+              </li>
+              <li class="tech-item">
+                <div><span class="tech-name">Astra Linux</span><span class="tech-desc">Secure OS 1.8</span></div>
+                <span class="badge-active">[ACTIVE]</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Задачи -->
+          <article class="card card--span2 reveal">
+            <h3 class="card__title">Задачи на день <span class="muted" id="tasks-day-label">(День 1)</span></h3>
+            <ul class="tasks" id="day-tasks" aria-live="polite">
+              <li class="task"><span class="checkbox" aria-hidden="true"></span> Задачи появятся после загрузки скрипта
+              </li>
+            </ul>
+          </article>
+
+          <!-- QR -->
+          <article class="card qr-block reveal">
+            <h3 class="card__title">Быстрый доступ</h3>
+            <img class="qr-img" src="assets/img/qr-telegram.png" alt="QR-код приватного Max-чата «2С УП 03 2026»"
+              width="464" height="704">
+            <p class="qr-caption">Сканируйте QR, чтобы вступить<br>в Max-чат практики</p>
+          </article>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ============================ ROLES ============================ -->
+    <section class="section" id="roles">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 02 · TEAM</p>
+          <h2 class="section__title">Твоя роль в команде</h2>
+          <p class="section__lead">Распределите роли в первый день и впишите фамилии студентов. Данные сохраняются
+            автоматически. Клик по карточке открывает описание функционала роли.</p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card role-card--link reveal js-role" data-href="roles/architect/index.html" tabindex="0"
+            role="link" aria-label="Сетевой архитектор — открыть описание роли">
+            <div class="role-icon">🛡</div>
+            <h3 class="role-title">Сетевой архитектор</h3>
+            <p class="role-desc">Топология, маршрутизация, безопасность.</p>
+            <ul class="tags">
+              <li class="tag">Топология</li>
+              <li class="tag">Маршрутизация</li>
+              <li class="tag">iptables/nftables</li>
+            </ul>
+            <div class="role-team">
+              <span class="role-team__label">Студент · 1 человек</span>
+              <input class="name-input" type="text" id="role-architect-0" name="role-architect-0"
+                placeholder="Фамилия И.О." autocomplete="off" aria-label="Сетевой архитектор — фамилия">
+            </div>
+            <a class="role-open" href="roles/architect/index.html">Описание роли →</a>
+          </article>
+
+          <article class="role-card role-card--link reveal js-role" data-href="roles/devops/index.html" tabindex="0"
+            role="link" aria-label="DevOps-инженер — открыть описание роли">
+            <div class="role-icon">⚙️</div>
+            <h3 class="role-title">DevOps-инженер</h3>
+            <p class="role-desc">Виртуализация, Ansible, автоматизация рутины.</p>
+            <ul class="tags">
+              <li class="tag">VirtualBox / KVM</li>
+              <li class="tag">Ansible</li>
+              <li class="tag">CI/CD</li>
+            </ul>
+            <div class="role-team">
+              <span class="role-team__label">Студенты · 2 человека</span>
+              <input class="name-input" type="text" id="role-devops-0" name="role-devops-0" placeholder="Студент 1"
+                autocomplete="off" aria-label="DevOps-инженер — студент 1">
+              <input class="name-input" type="text" id="role-devops-1" name="role-devops-1" placeholder="Студент 2"
+                autocomplete="off" aria-label="DevOps-инженер — студент 2">
+            </div>
+            <a class="role-open" href="roles/devops/index.html">Описание роли →</a>
+          </article>
+
+          <article class="role-card role-card--link reveal js-role" data-href="roles/analyst/index.html" tabindex="0"
+            role="link" aria-label="IT-аналитик — открыть описание роли">
+            <div class="role-icon">📊</div>
+            <h3 class="role-title">IT-аналитик</h3>
+            <p class="role-desc">Сбор требований, ТЗ, аналитика технологий, техническое писательство.</p>
+            <ul class="tags">
+              <li class="tag">Требования</li>
+              <li class="tag">ТЗ</li>
+              <li class="tag">Tech Writing</li>
+            </ul>
+            <div class="role-team">
+              <span class="role-team__label">Студенты · 2 человека</span>
+              <input class="name-input" type="text" id="role-analyst-0" name="role-analyst-0" placeholder="Студент 1"
+                autocomplete="off" aria-label="IT-аналитик — студент 1">
+              <input class="name-input" type="text" id="role-analyst-1" name="role-analyst-1" placeholder="Студент 2"
+                autocomplete="off" aria-label="IT-аналитик — студент 2">
+            </div>
+            <a class="role-open" href="roles/analyst/index.html">Описание роли →</a>
+          </article>
+
+          <article class="role-card role-card--link reveal js-role" data-href="roles/qa/index.html" tabindex="0"
+            role="link" aria-label="QA-инженер — открыть описание роли">
+            <div class="role-icon">🐛</div>
+            <h3 class="role-title">QA-инженер</h3>
+            <p class="role-desc">Нагрузочное тестирование, хаос-инжиниринг, поиск уязвимостей.</p>
+            <ul class="tags">
+              <li class="tag">Load Testing</li>
+              <li class="tag">Chaos Engineering</li>
+              <li class="tag">Security</li>
+            </ul>
+            <div class="role-team">
+              <span class="role-team__label">Студенты · 2 человека</span>
+              <input class="name-input" type="text" id="role-qa-0" name="role-qa-0" placeholder="Студент 1"
+                autocomplete="off" aria-label="QA-инженер — студент 1">
+              <input class="name-input" type="text" id="role-qa-1" name="role-qa-1" placeholder="Студент 2"
+                autocomplete="off" aria-label="QA-инженер — студент 2">
+            </div>
+            <a class="role-open" href="roles/qa/index.html">Описание роли →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ROADMAP ============================ -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 03 · ROADMAP</p>
+          <h2 class="section__title">Дорожная карта</h2>
+          <p class="section__lead">Клик по карточке дня открывает папку с материалами. Кнопка «Отметить» помечает день
+            пройденным и двигает шкалу прогресса.</p>
+        </div>
+
+        <div class="roadmap">
+          <!-- Этап 1 -->
+          <div class="stage reveal">
+            <div class="stage__head">
+              <span class="stage__badge">ЭТАП 1</span>
+              <h3 class="stage__title">Архитектура и ТЗ</h3>
+              <span class="stage__days">Дни 1–3</span>
+            </div>
+            <div class="days">
+              <article class="day js-day" data-day="1" data-href="days/day-01/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 1 — Брифинг с заказчиком">
+                <div class="day__row"><span class="day__no">01</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Брифинг с заказчиком</h4>
+                <p class="day__desc">Сбор требований, карта «железа» и ПО. Обоснование выбора Astra / Альт.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="2" data-href="days/day-02/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 2 — Хакатон по проектированию">
+                <div class="day__row"><span class="day__no">02</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Хакатон по проектированию</h4>
+                <p class="day__desc">Рисуем топологию сети в Draw.io. Строим модель информационной системы.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="3" data-href="days/day-03/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 3 — Конфигурационный комитет">
+                <div class="day__row"><span class="day__no">03</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Конфигурационный комитет</h4>
+                <p class="day__desc">Защита архитектуры. Утверждение финального ТЗ и стандартов безопасности.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Этап 2 -->
+          <div class="stage reveal">
+            <div class="stage__head">
+              <span class="stage__badge">ЭТАП 2</span>
+              <h3 class="stage__title">Битва технологий</h3>
+              <span class="stage__days">Дни 4–5</span>
+            </div>
+            <div class="days">
+              <article class="day js-day" data-day="4" data-href="days/day-04/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 4 — Матрица возможностей">
+                <div class="day__row"><span class="day__no">04</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Матрица возможностей</h4>
+                <p class="day__desc">Исследовательский челлендж: сравниваем VirtualBox, KVM, Proxmox.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="5" data-href="days/day-05/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 5 — Технологические дебаты">
+                <div class="day__row"><span class="day__no">05</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Технологические дебаты</h4>
+                <p class="day__desc">Доказываем уникальность и целесообразность стека виртуализации для защищённого
+                  контура.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Этап 3 -->
+          <div class="stage reveal">
+            <div class="stage__head">
+              <span class="stage__badge">ЭТАП 3</span>
+              <h3 class="stage__title">Build &amp; Automate</h3>
+              <span class="stage__days">Дни 6–8</span>
+            </div>
+            <div class="days">
+              <article class="day js-day" data-day="6" data-href="days/day-06/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 6 — Базовый контур">
+                <div class="day__row"><span class="day__no">06</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Базовый контур</h4>
+                <p class="day__desc">Развёртывание ВМ. Диагностика и устранение «внезапных» сетевых сбоев.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="7" data-href="days/day-07/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 7 — SRE-челлендж CTF">
+                <div class="day__row"><span class="day__no">07</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">SRE-челлендж (CTF)</h4>
+                <p class="day__desc">Настраиваем DHCP, NAT, Chrony, NFS. Ищем скрытые «флаги» в инфраструктуре.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="8" data-href="days/day-08/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 8 — Прощай, ручная работа">
+                <div class="day__row"><span class="day__no">08</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Прощай, ручная работа</h4>
+                <p class="day__desc">Пишем первые Ansible-плейбуки для автоматизации настроек.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Этап 4 -->
+          <div class="stage reveal">
+            <div class="stage__head">
+              <span class="stage__badge">ЭТАП 4</span>
+              <h3 class="stage__title">Краш-тесты и аналитика</h3>
+              <span class="stage__days">Дни 9–11</span>
+            </div>
+            <div class="days">
+              <article class="day js-day" data-day="9" data-href="days/day-09/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 9 — Учения по катастрофам">
+                <div class="day__row"><span class="day__no">09</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Учения по катастрофам</h4>
+                <p class="day__desc">Преподаватель «ломает» сеть. Задача — восстановить контур и провести модернизацию.
+                </p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="10" data-href="days/day-10/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 10 — IT-журналистика">
+                <div class="day__row"><span class="day__no">10</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">IT-журналистика</h4>
+                <p class="day__desc">Превращаем сухие отчёты в технические статьи для корпоративного блога.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+              <article class="day js-day" data-day="11" data-href="days/day-11/index.html" tabindex="0" role="link"
+                aria-label="Открыть папку дня 11 — Подготовка к Demo Day">
+                <div class="day__row"><span class="day__no">11</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">Подготовка к Demo Day</h4>
+                <p class="day__desc">Репетиция защиты, финальный полишинг инфраструктуры.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Этап 5 -->
+          <div class="stage stage--final reveal">
+            <div class="stage__head">
+              <span class="stage__badge">ЭТАП 5</span>
+              <h3 class="stage__title">Финал</h3>
+              <span class="stage__days">День 12</span>
+            </div>
+            <div class="days">
+              <article class="day day--demo js-day" data-day="12" data-href="days/day-12/index.html" tabindex="0"
+                role="link" aria-label="Открыть папку дня 12 — Demo Day">
+                <div class="day__row"><span class="day__no">12</span><span class="day__flag" data-flag hidden>✓
+                    Пройден</span></div>
+                <h4 class="day__title">🏆 Demo Day</h4>
+                <p class="day__desc">Презентация работающего стенда жюри. Демонстрация автоматизации. Награждение лучшей
+                  DevOps-команды.</p>
+                <div class="day__footer">
+                  <button class="day__toggle" type="button" data-toggle aria-pressed="false">Отметить
+                    пройденным</button>
+                  <span class="day__open">Открыть папку →</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ ARSENAL ============================ -->
+    <section class="section" id="arsenal">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 04 · TECH STACK</p>
+          <h2 class="section__title">Арсенал инженера</h2>
+          <p class="section__lead">Весь стек — отечественный и открытый. Всё, что нужно защищённому контуру.</p>
+        </div>
+
+        <div class="arsenal-grid">
+          <article class="tech-card reveal">
+            <span class="tech-card__icon">🧩</span>
+            <h3 class="tech-card__name">Операционные системы</h3>
+            <p class="tech-card__desc">Астра Линукс 1.8, Альт Линукс — защищённые отечественные ОС.</p>
+            <span class="badge-active">[READY]</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__icon">🖥</span>
+            <h3 class="tech-card__name">Виртуализация</h3>
+            <p class="tech-card__desc">Oracle VM VirtualBox, KVM, Proxmox — сравнение и выбор для контура.</p>
+            <span class="badge-active">[ACTIVE]</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__icon">🤖</span>
+            <h3 class="tech-card__name">Автоматизация</h3>
+            <p class="tech-card__desc">Ansible — плейбуки, роли и автоматизация рутины.</p>
+            <span class="badge-active">[ACTIVE]</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__icon">🌐</span>
+            <h3 class="tech-card__name">Сети и сервисы</h3>
+            <p class="tech-card__desc">iptables / nftables, chrony, NFS, DHCP — маршрутизация, время, файловые сервисы.
+            </p>
+            <span class="badge-active">[ACTIVE]</span>
+          </article>
+          <article class="tech-card reveal">
+            <span class="tech-card__icon">♾️</span>
+            <h3 class="tech-card__name">DevOps</h3>
+            <p class="tech-card__desc">CI/CD Pipelines — непрерывная интеграция и доставка.</p>
+            <span class="badge-active">[ACTIVE]</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PORTFOLIO ============================ -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 05 · OUTCOMES</p>
+          <h2 class="section__title">Что ты получишь в портфолио</h2>
+          <p class="section__lead">Не «отчёт ради отчёта» — реальный опыт, который показывают на собеседовании.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="outcome reveal">
+            <span class="outcome__no">01</span>
+            <h3 class="outcome__title">Работающий проект</h3>
+            <p class="outcome__desc">Реальный стенд виртуальной инфраструктуры, который не стыдно показать на
+              собеседовании.</p>
+          </article>
+          <article class="outcome reveal">
+            <span class="outcome__no">02</span>
+            <h3 class="outcome__title">Навык DevOps</h3>
+            <p class="outcome__desc">Понимание, как автоматизировать рутину с помощью Ansible.</p>
+          </article>
+          <article class="outcome reveal">
+            <span class="outcome__no">03</span>
+            <h3 class="outcome__title">Soft Skills</h3>
+            <p class="outcome__desc">Опыт работы в Agile-команде, защиты проекта и написания технической документации.
+            </p>
+          </article>
+          <article class="outcome reveal">
+            <span class="outcome__no">04</span>
+            <h3 class="outcome__title">Оценка</h3>
+            <p class="outcome__desc">Итоговый зачёт формируется не по толщине отчёта, а по результатам Demo Day и
+              ретроспективы команды.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CONTACTS ============================ -->
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">// 06 · CONTACTS</p>
+          <h2 class="section__title">Куда приходить</h2>
+          <p class="section__lead">Соберите команду, распределите роли и начинайте первый спринт.</p>
+        </div>
+
+        <div class="contacts reveal">
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="contact-item__icon">📍</span>
+              <div>
+                <span class="contact-item__label">Место проведения</span>
+                <span class="contact-item__value">Кабинет 25</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon">👤</span>
+              <div>
+                <span class="contact-item__label">Руководитель практики / CTO</span>
+                <span class="contact-item__value">Соловцева Инна Александровна</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__icon">💬</span>
+              <div>
+                <span class="contact-item__label">Канал связи проекта</span>
+                <span class="contact-item__value">Max-чат проекта — по QR-коду справа</span>
+              </div>
+            </div>
+            <a class="btn btn--primary" href="#overview">Начать практику →</a>
+          </div>
+
+          <div class="qr-card">
+            <img class="qr-img qr-img--lg" src="assets/img/qr-telegram.png"
+              alt="QR-код приватного Telegram-чата «2С УП 03 2026»" width="464" height="704">
+            <p class="qr-caption">Max-чат<br>«2С УП 03 2026» — по QR-коду</p>
+            <span class="status-badge"><span class="dot" aria-hidden="true"></span> connection: secure</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>© <span data-year>2026</span> KII Educational Portal v2.4.1</p>
+      <p>Руководитель: Соловцева И.А. · Connection: Secure · Latency: 12ms</p>
+      <p class="site-footer__mono">УП 03.01 · Практика «КИИ» · От идеи до автоматизации</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+
+</html>

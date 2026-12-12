@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>PlantUML Шпаргалка | Проект КИИ</title>
+<style>
+    :root {
+        --bg: #ffffff;
+        --card: #ffffff;
+        --border: #000000;
+        --border-light: #555555;
+        --text: #000000;
+        --muted: #444444;
+        --code-bg: #f0f0f0;
+        --accent-bg: #e8e8e8;
+        --error-bg: #f5f5f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        margin: 0;
+        padding: 12mm;
+        font-size: 10pt;
+        line-height: 1.35;
+    }
+    .print-btn {
+        position: fixed;
+        top: 10px; right: 10px;
+        background: #000;
+        color: #fff;
+        border: 2px solid #000;
+        padding: 8px 16px;
+        font-weight: bold;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 11pt;
+        z-index: 100;
+    }
+    .print-btn:hover { background: #fff; color: #000; }
+    h1 {
+        color: #000;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 16pt;
+        margin: 0 0 4pt 0;
+        letter-spacing: 0.5px;
+        border-bottom: 3px solid #000;
+        padding-bottom: 4pt;
+    }
+    .subtitle {
+        color: var(--muted);
+        font-size: 9pt;
+        margin-bottom: 12pt;
+        font-family: 'Consolas', monospace;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10pt;
+    }
+    .card {
+        background: var(--card);
+        border: 1.5px solid var(--border);
+        border-radius: 4px;
+        padding: 8pt 10pt;
+    }
+    .card.dashed { border-style: dashed; }
+    .card.double { border: 3px double var(--border); }
+    .card.thick { border-width: 2.5px; }
+    h2 {
+        color: #000;
+        font-size: 10.5pt;
+        margin: 0 0 6pt 0;
+        font-family: 'Consolas', monospace;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 3pt;
+        font-weight: bold;
+    }
+    h3 {
+        color: #000;
+        font-size: 9.5pt;
+        margin: 6pt 0 3pt 0;
+        font-family: 'Consolas', monospace;
+        font-weight: bold;
+    }
+    pre {
+        background: var(--code-bg);
+        color: #000;
+        padding: 6pt 8pt;
+        border-radius: 3px;
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 8.5pt;
+        margin: 4pt 0;
+        overflow-x: auto;
+        border-left: 3px solid #000;
+        line-height: 1.3;
+    }
+    code {
+        font-family: 'Consolas', monospace;
+        background: var(--code-bg);
+        padding: 1pt 4pt;
+        border-radius: 2pt;
+        font-size: 8.5pt;
+        color: #000;
+        border: 1px solid #ccc;
+    }
+    .comment { color: #555; font-style: italic; }
+    .string { font-weight: bold; }
+    .keyword { font-weight: bold; text-decoration: underline; }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+        margin-top: 4pt;
+    }
+    th, td {
+        border: 1px solid var(--border);
+        padding: 3pt 5pt;
+        text-align: left;
+    }
+    th {
+        background: var(--accent-bg);
+        color: #000;
+        font-family: 'Consolas', monospace;
+        font-weight: bold;
+    }
+    .errors {
+        border: 2px solid #000;
+        background: var(--error-bg);
+        position: relative;
+    }
+    .errors::before {
+        content: '⚠ ВНИМАНИЕ';
+        position: absolute;
+        top: -9pt;
+        left: 10pt;
+        background: #fff;
+        padding: 0 6pt;
+        font-size: 8pt;
+        font-weight: bold;
+        font-family: 'Consolas', monospace;
+    }
+    .errors h2 { border-color: #000; }
+    .err-bad { color: #000; text-decoration: line-through; font-weight: bold; }
+    .err-good { color: #000; font-weight: bold; }
+    .pattern-box {
+        display: inline-block;
+        width: 14pt; height: 14pt;
+        vertical-align: middle;
+        margin-right: 4pt;
+        border: 1px solid #000;
+    }
+    .p-solid { background: #fff; }
+    .p-dashed { background: repeating-linear-gradient(45deg, #fff, #fff 2pt, #000 2pt, #000 3pt); }
+    .p-dotted { background: radial-gradient(circle, #000 1pt, #fff 1pt); background-size: 4pt 4pt; }
+    .p-gray { background: #cccccc; }
+    .p-dark { background: #666666; }
+    .p-hatch { background: repeating-linear-gradient(0deg, #fff, #fff 2pt, #000 2pt, #000 3pt); }
+    .footer {
+        margin-top: 10pt;
+        text-align: center;
+        color: var(--muted);
+        font-size: 8pt;
+        font-family: 'Consolas', monospace;
+        border-top: 1px solid var(--border);
+        padding-top: 4pt;
+    }
+    ul { margin: 4pt 0; padding-left: 16pt; }
+    li { margin: 2pt 0; }
+    .tag {
+        display: inline-block;
+        background: #000;
+        color: #fff;
+        padding: 1pt 5pt;
+        border-radius: 2pt;
+        font-size: 7.5pt;
+        font-family: 'Consolas', monospace;
+        font-weight: bold;
+        margin-right: 3pt;
+    }
+
+    @media print {
+        @page { size: A4 landscape; margin: 8mm; }
+        body { padding: 0; background: #fff; }
+        .print-btn { display: none; }
+        .card { break-inside: avoid; }
+        pre, code { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨 Распечатать</button>
+
+<h1>PlantUML: Шпаргалка по сетевой топологии</h1>
+<div class="subtitle">Проект КИИ | УП 03.01 | День 2-3 | Соловцева И.А. | 2026</div>
+
+<div class="grid">
+
+<!-- 1. Базовая структура -->
+<div class="card">
+    <h2>1. Базовая структура</h2>
+<pre><span class="keyword">@startuml</span>
+<span class="comment">' Ваш код здесь</span>
+<span class="keyword">@enduml</span></pre>
+    <p style="margin:4pt 0;font-size:8.5pt;">Любая диаграмма начинается и заканчивается этими командами. Комментарии — через <code>'</code></p>
+</div>
+
+<!-- 2. Элементы -->
+<div class="card">
+    <h2>2. Элементы и вложенность</h2>
+<pre><span class="keyword">rectangle</span> <span class="string">"Trusted LAN"</span> <span class="keyword">as</span> lan {
+  <span class="keyword">node</span> <span class="string">"HOST-01\nAstra 1.8"</span> <span class="keyword">as</span> host1 {
+    <span class="keyword">rectangle</span> <span class="string">"VM: gw-01"</span> <span class="keyword">as</span> gw
+  }
+}</pre>
+    <p style="font-size:8.5pt;margin:4pt 0;">Другие фигуры: <code>cloud</code>, <code>database</code>, <code>folder</code>, <code>component</code></p>
+</div>
+
+<!-- 3. Связи -->
+<div class="card dashed">
+    <h2>3. Связи и стрелки</h2>
+<pre><span class="comment">' Сплошная стрелка</span>
+wan --&gt; gw : <span class="string">"eth0 / WAN"</span>
+
+<span class="comment">' Пунктирная (логическая)</span>
+dhcp ..&gt; lan : <span class="string">"UDP 67/68"</span>
+
+<span class="comment">' Цветная стрелка</span>
+ansible -[#6F42C1]-&gt; gw : <span class="string">"SSH :22"</span></pre>
+</div>
+
+<!-- 4. Стили -->
+<div class="card dashed">
+    <h2>4. Стилизация (skinparam)</h2>
+<pre><span class="keyword">left to right direction</span>
+
+<span class="keyword">skinparam</span> backgroundColor <span class="string">#FEFEFE</span>
+<span class="keyword">skinparam</span> defaultFontName Consolas
+<span class="keyword">skinparam</span> shadowing <span class="keyword">false</span>
+
+<span class="keyword">skinparam</span> rectangle {
+  BackgroundColor <span class="string">#F8F9FA</span>
+  BorderColor <span class="string">#6C757D</span>
+}</pre>
+</div>
+
+<!-- 5. Легенда -->
+<div class="card">
+    <h2>5. Легенда</h2>
+<pre><span class="keyword">legend right</span>
+  | <b>Цвет</b> | <b>Значение</b> |
+  | Жёлтый | WAN / DMZ |
+  | Зелёный | Trusted LAN |
+  | ─────── | Физ. связь |
+  | ....... | Лог. сервис |
+<span class="keyword">endlegend</span></pre>
+</div>
+
+<!-- 6. Лайфхаки -->
+<div class="card">
+    <h2>6. Лайфхаки</h2>
+    <ul style="font-size:8.5pt;margin:4pt 0;">
+        <li><b>Перенос строки:</b> <code>\n</code> внутри текста</li>
+        <li><b>Алиасы:</b> только латиница, без пробелов: <code>as gw_01</code></li>
+        <li><b>Экспорт PNG:</b> VS Code → <code>Ctrl+Shift+P</code> → PlantUML: Export</li>
+        <li><b>Офлайн:</b> <code>java -jar plantuml.jar file.puml</code></li>
+        <li><b>Если сломалось:</b> удалите последние строки — ошибка там</li>
+    </ul>
+</div>
+
+<!-- 7. Частые ошибки -->
+<div class="card errors">
+    <h2>Частые ошибки (CRITICAL)</h2>
+    <h3>❌ Квадратные скобки в тексте</h3>
+    <div style="font-size:8.5pt;">
+        <span class="err-bad">"VM [2 GB]"</span> → <span class="err-good">"VM (2 GB)"</span>
+    </div>
+    <h3>❌ Кириллица в алиасе</h3>
+    <div style="font-size:8.5pt;">
+        <span class="err-bad">as шлюз</span> → <span class="err-good">as gw</span>
+    </div>
+    <h3>❌ Елочки вместо кавычек</h3>
+    <div style="font-size:8.5pt;">
+        <span class="err-bad">"LAN"</span> → <span class="err-good">"LAN"</span> (только прямые!)
+    </div>
+    <h3>❌ !include без интернета</h3>
+    <div style="font-size:8.5pt;">
+        Уберите <code>!include &lt;C4/...&gt;</code> — используйте нативный синтаксис
+    </div>
+</div>
+
+<!-- 8. Паттерны зон (вместо цветов) -->
+<div class="card thick">
+    <h2>7. Паттерны зон для схем</h2>
+    <table>
+        <tr><th>Паттерн</th><th>Зона</th><th>HEX (для справки)</th></tr>
+        <tr><td><span class="pattern-box p-dashed"></span> Пунктир</td><td>WAN / DMZ</td><td><code>#FFF3CD</code></td></tr>
+        <tr><td><span class="pattern-box p-dotted"></span> Точки</td><td>Промежуточная</td><td><code>#D1ECF1</code></td></tr>
+        <tr><td><span class="pattern-box p-solid"></span> Сплошная</td><td>Trusted LAN</td><td><code>#D4EDDA</code></td></tr>
+        <tr><td><span class="pattern-box p-hatch"></span> Штриховка</td><td>Management</td><td><code>#F8D7DA</code></td></tr>
+        <tr><td><span class="pattern-box p-gray"></span> Серый</td><td>Физ. хосты</td><td><code>#E2E3E5</code></td></tr>
+        <tr><td><span class="pattern-box p-dark"></span> Тёмный</td><td>Ansible / DevOps</td><td><code>#E2D9F3</code></td></tr>
+    </table>
+</div>
+
+</div>
+
+<div class="footer">
+    KII Educational Portal v2.4.1 | Connection: Secure | Latency: 12ms
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net" agent="KII-Template">
+  <diagram name="Топология КИИ - Шаблон" id="kii-template-01">
+    <mxGraphModel dx="1614" dy="870" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontColor=#333333;" value="&lt;b&gt;Сетевая топология проекта КИИ&lt;/b&gt;&lt;br&gt;Группа №___ | Дата: ___" vertex="1">
+          <mxGeometry height="40" width="400" x="380" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-wan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#D39E00;fontSize=12;fontColor=#856404;verticalAlign=top;align=left;spacingLeft=10;" value="WAN / Интернет" vertex="1">
+          <mxGeometry height="120" width="200" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-dmz" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1ECF1;strokeColor=#17A2B8;fontSize=12;fontColor=#0C5460;verticalAlign=top;align=left;spacingLeft=10;" value="DMZ (10.0.2.0/24)" vertex="1">
+          <mxGeometry height="120" width="200" x="280" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-lan" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4EDDA;strokeColor=#28A745;fontSize=12;fontColor=#155724;verticalAlign=top;align=left;spacingLeft=10;" value="Trusted LAN (192.168.10.0/24)" vertex="1">
+          <mxGeometry height="300" width="280" x="520" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="zone-mgmt" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8D7DA;strokeColor=#DC3545;fontSize=12;fontColor=#721C24;verticalAlign=top;align=left;spacingLeft=10;" value="Management (172.16.0.0/24)" vertex="1">
+          <mxGeometry height="300" width="200" x="840" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="host1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E3E5;strokeColor=#6C757D;fontSize=11;verticalAlign=top;align=center;" value="HOST-01&lt;br&gt;&lt;b&gt;Astra Linux SE 1.8&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="240" x="540" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="host2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2E3E5;strokeColor=#6C757D;fontSize=11;verticalAlign=top;align=center;" value="HOST-02&lt;br&gt;&lt;b&gt;Альт Линукс 10&lt;/b&gt;" vertex="1">
+          <mxGeometry height="110" width="240" x="540" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-gw" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#007BFF;fontSize=10;align=center;" value="VM: gw-01&lt;br&gt;Шлюз, NAT&lt;br&gt;nftables&lt;br&gt;&lt;font color=&#39;#666&#39;&gt;2 vCPU / 2 GB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="120" x="320" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-ansible" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6F42C1;fontSize=10;align=center;" value="VM: ansible-ctrl&lt;br&gt;Ansible Controller&lt;br&gt;&lt;font color=&#39;#666&#39;&gt;2 vCPU / 4 GB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="140" x="580" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-dhcp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#28A745;fontSize=10;align=center;" value="VM: srv-dhcp-01&lt;br&gt;DHCP-сервер&lt;br&gt;&lt;font color=&#39;#666&#39;&gt;1 vCPU / 1 GB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="580" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-nfs" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#28A745;fontSize=10;align=center;" value="VM: srv-nfs-01&lt;br&gt;NFS-хранилище&lt;br&gt;&lt;font color=&#39;#666&#39;&gt;2 vCPU / 4 GB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="580" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="vm-ntp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#28A745;fontSize=10;align=center;" value="VM: srv-ntp-01&lt;br&gt;Chrony NTP&lt;br&gt;&lt;font color=&#39;#666&#39;&gt;1 vCPU / 1 GB&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="140" x="740" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-isp-gw" edge="1" parent="1" source="zone-wan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#D39E00;strokeWidth=2;fontSize=9;fontColor=#856404;" target="vm-gw" value="eth0 / WAN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-gw-dmz" edge="1" parent="1" source="vm-gw" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#17A2B8;strokeWidth=2;fontSize=9;" target="zone-dmz" value="eth1 / 10.0.2.1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-dmz-lan" edge="1" parent="1" source="zone-dmz" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#28A745;strokeWidth=2;fontSize=9;dashed=1;" target="zone-lan" value="nftables FORWARD">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ansible-gw" edge="1" parent="1" source="vm-ansible" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6F42C1;strokeWidth=1;fontSize=8;dashed=1;dashPattern=1 4;" target="vm-gw" value="SSH :22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ansible-dhcp" edge="1" parent="1" source="vm-ansible" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6F42C1;strokeWidth=1;fontSize=8;dashed=1;dashPattern=1 4;" target="vm-dhcp" value="SSH :22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ansible-nfs" edge="1" parent="1" source="vm-ansible" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6F42C1;strokeWidth=1;fontSize=8;dashed=1;dashPattern=1 4;" target="vm-nfs" value="SSH :22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ansible-ntp" edge="1" parent="1" source="vm-ansible" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#6F42C1;strokeWidth=1;fontSize=8;dashed=1;dashPattern=1 4;" target="vm-ntp" value="SSH :22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#ADB5BD;fontSize=10;align=left;spacingLeft=10;verticalAlign=top;" value="&lt;b&gt;ЛЕГЕНДА&lt;/b&gt;&lt;br&gt;━━━━━━━━ Физическое соединение&lt;br&gt;- - - - - Логический сервис (SSH, NFS)&lt;br&gt;&lt;br&gt;&lt;b&gt;ЦВЕТА ЗОН:&lt;/b&gt;&lt;br&gt;🟡 WAN (недоверенная)&lt;br&gt;🔵 DMZ (пограничная)&lt;br&gt;🟢 Trusted LAN&lt;br&gt;🔴 Management" vertex="1">
+          <mxGeometry height="160" width="220" x="40" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;align=right;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#999999;" value="Проект КИИ | УП 03.01 | Соловцева И.А. | 2026" vertex="1">
+          <mxGeometry height="20" width="280" x="850" y="780" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
