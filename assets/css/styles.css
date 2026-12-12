@@ -1251,6 +1251,192 @@ ul {
 }
 
 /* =========================================================
+   SUBPAGES (days/*, roles/*)
+   ========================================================= */
+body.subpage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  background-image:
+    linear-gradient(rgba(48, 54, 61, .15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(48, 54, 61, .15) 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-attachment: scroll;
+}
+
+.subpage .wrap {
+  width: 100%;
+  max-width: 720px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+.subpage .brand {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: .06em;
+  margin-bottom: 22px;
+}
+
+.subpage .brand span {
+  color: var(--text-muted);
+}
+
+.subpage .eyebrow {
+  font-family: var(--font-mono);
+  color: var(--green);
+  letter-spacing: .12em;
+  font-size: .78rem;
+  margin: 0 0 10px;
+}
+
+.subpage h1 {
+  font-family: var(--font-mono);
+  font-size: 1.7rem;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: .01em;
+}
+
+.subpage h1 em {
+  color: var(--blue);
+  font-style: normal;
+}
+
+.subpage .meta {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: .82rem;
+  margin: 0 0 22px;
+}
+
+.subpage .box {
+  background: var(--bg-main);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  color: var(--text-muted);
+  font-size: .92rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.subpage .box strong {
+  color: var(--text-main);
+}
+
+.subpage .box ol {
+  margin: 1em 0;
+  padding-left: 40px;
+}
+
+.subpage .box a {
+  text-decoration: underline;
+}
+
+.subpage code {
+  font-family: var(--font-mono);
+  background: var(--term-bg);
+  color: var(--green);
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+}
+
+.subpage .content {
+  margin-bottom: 22px;
+}
+
+.subpage .content h2 {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--text-main);
+  margin: 0 0 8px;
+}
+
+.subpage .content p,
+.subpage .content li {
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-size: .92rem;
+}
+
+.subpage .content p {
+  margin: 0 0 18px;
+}
+
+.subpage .content ul {
+  list-style: disc;
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.subpage .content li {
+  margin-bottom: 6px;
+}
+
+.subpage .placeholder {
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-style: italic;
+}
+
+.subpage .actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.subpage a.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 9px;
+}
+
+.subpage a.back {
+  background: linear-gradient(180deg, var(--green), #2ea043);
+  color: #04130a;
+}
+
+.subpage a.ghost {
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.subpage a.btn:hover {
+  text-decoration: none;
+}
+
+.subpage a.ghost:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.subpage .footer {
+  margin-top: 20px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  text-align: center;
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1024px) {
